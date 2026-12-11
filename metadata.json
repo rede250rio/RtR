@@ -1,0 +1,6 @@
+{
+  "name": "Oficina Gestor Pro",
+  "description": "Plataforma intuitiva estilo totem para gestão de oficina mecânica automotiva: check-in rápido, agendamentos, estoque de peças, recibo compacto em página única, ViaCEP e painel financeiro completo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

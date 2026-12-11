@@ -1,0 +1,241 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated workshop staff or owner profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 180 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "defaultWorkshopId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "defaultWorkshopId", "createdAt", "updatedAt"]
+    },
+    "Workshop": {
+      "title": "Workshop",
+      "description": "Automotive mechanic workshop workspace and settings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "cnpj": { "type": "string", "maxLength": 32 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 180 },
+        "address": { "type": "string", "maxLength": 240 },
+        "warrantyDays": { "type": "number" },
+        "logoDataUrl": { "type": "string", "maxLength": 300000 },
+        "logoDisplayMode": { "type": "string", "enum": ["name_only", "logo_and_name", "logo_only"] },
+        "receiptFooterNote": { "type": "string", "maxLength": 320 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "cnpj", "phone", "email", "address", "warrantyDays", "logoDataUrl", "logoDisplayMode", "receiptFooterNote", "createdAt", "updatedAt"]
+    },
+    "WorkshopMember": {
+      "title": "WorkshopMember",
+      "description": "Team member authorized to access a workshop.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 180 },
+        "role": { "type": "string", "enum": ["manager", "mechanic"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "ownerId", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Workshop client with quick check-in or full ViaCEP address and multiple vehicles.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "cpf": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "address": { "type": "object" },
+        "vehicles": { "type": "array" },
+        "isQuickRegistration": { "type": "boolean" },
+        "createdDate": { "type": "string", "maxLength": 20 },
+        "deletedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "phone", "cpf", "email", "notes", "address", "vehicles", "isQuickRegistration", "createdDate", "createdAt", "updatedAt"]
+    },
+    "PartItem": {
+      "title": "PartItem",
+      "description": "Automotive part or lubricant in workshop inventory.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "maxLength": 48 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "costPrice": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "minStock": { "type": "number" },
+        "supplier": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "sku", "name", "category", "costPrice", "salePrice", "stock", "minStock", "supplier", "createdAt", "updatedAt"]
+    },
+    "ServiceCatalogItem": {
+      "title": "ServiceCatalogItem",
+      "description": "Kiosk quick service catalog entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "price": { "type": "number" },
+        "estimatedMinutes": { "type": "number" },
+        "iconKey": { "type": "string", "enum": ["oil", "brake", "engine", "tire", "battery", "wrench"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "category", "price", "estimatedMinutes", "iconKey", "createdAt", "updatedAt"]
+    },
+    "ServiceOrder": {
+      "title": "ServiceOrder",
+      "description": "Service order / appointment with itemized services and parts for compact receipt.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "maxLength": 32 },
+        "customerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 32 },
+        "vehicleId": { "type": "string", "maxLength": 128 },
+        "vehiclePlate": { "type": "string", "maxLength": 16 },
+        "vehicleModel": { "type": "string", "maxLength": 120 },
+        "vehicleKm": { "type": "string", "maxLength": 24 },
+        "status": { "type": "string", "enum": ["agendado", "na_rampa", "aguardando_peca", "pronto", "entregue"] },
+        "scheduledDate": { "type": "string", "maxLength": 20 },
+        "scheduledTime": { "type": "string", "maxLength": 10 },
+        "mechanicName": { "type": "string", "maxLength": 100 },
+        "paymentMethod": { "type": "string", "enum": ["dinheiro", "pix", "cartao_credito", "cartao_debito", "pendente"] },
+        "paid": { "type": "boolean" },
+        "discount": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "items": { "type": "array" },
+        "createdDate": { "type": "string", "maxLength": 20 },
+        "completedAt": { "type": "string", "maxLength": 20 },
+        "deletedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "orderNumber", "customerId", "customerName", "customerPhone", "vehicleId", "vehiclePlate", "vehicleModel", "vehicleKm", "status", "scheduledDate", "scheduledTime", "mechanicName", "paymentMethod", "paid", "discount", "notes", "items", "createdDate", "completedAt", "createdAt", "updatedAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Workshop mechanic or staff collaborator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "baseSalary": { "type": "number" },
+        "commissionRate": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "role", "phone", "baseSalary", "commissionRate", "active", "createdAt", "updatedAt"]
+    },
+    "PayrollEntry": {
+      "title": "PayrollEntry",
+      "description": "Salary payment, advance (vale), commission, or discount entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeName": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "enum": ["adiantamento", "salario", "comissao", "desconto"] },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "monthKey": { "type": "string", "maxLength": 10 },
+        "description": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "employeeId", "employeeName", "type", "amount", "date", "monthKey", "description", "createdAt", "updatedAt"]
+    },
+    "FinancialTransaction": {
+      "title": "FinancialTransaction",
+      "description": "Workshop expense or manual revenue transaction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["receita", "despesa"] },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "kind", "category", "description", "amount", "date", "orderId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated by owner UID."
+    },
+    "/workshops/{workshopId}": {
+      "schema": { "$ref": "#/entities/Workshop" },
+      "description": "Workshop settings and ownership root."
+    },
+    "/workshops/{workshopId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/WorkshopMember" },
+      "description": "Authorized team members for the workshop."
+    },
+    "/workshops/{workshopId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customers and their linked vehicles and addresses."
+    },
+    "/workshops/{workshopId}/parts/{partId}": {
+      "schema": { "$ref": "#/entities/PartItem" },
+      "description": "Parts and lubricants inventory."
+    },
+    "/workshops/{workshopId}/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceCatalogItem" },
+      "description": "Quick service catalog for the totem."
+    },
+    "/workshops/{workshopId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/ServiceOrder" },
+      "description": "Service orders and appointments."
+    },
+    "/workshops/{workshopId}/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Workshop employees and base salaries."
+    },
+    "/workshops/{workshopId}/payrollEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/PayrollEntry" },
+      "description": "Employee advances (vales), salaries, and commissions."
+    },
+    "/workshops/{workshopId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/FinancialTransaction" },
+      "description": "Workshop financial expenses and extra revenues."
+    }
+  }
+}
